@@ -130,13 +130,14 @@ jobs:
               arch: x86_64,
               vcpkg-triplet: x64-osx,
             }
-          # Upstream builds this one with Flutter 3.44 from 1.5.3 on, for a
-          # crash in the 3.24.5 engine's text input on Apple silicon
-          # (rustdesk/rustdesk#16817). Not mirrored yet: it needs the patched
+          # Upstream builds this one on macos-15 with Flutter 3.44 from 1.5.3
+          # on, for a crash in the 3.24.5 engine's text input on Apple silicon
+          # (rustdesk/rustdesk#16817). Only the runner is mirrored, since
+          # GitHub no longer offers macos-14; Flutter 3.44 needs the patched
           # sources and a second bridge, as in flutter-build.yml.
           - {
               target: aarch64-apple-darwin,
-              os: macos-14,
+              os: macos-15,
               extra-build-args: "--screencapturekit",
               arch: aarch64,
               vcpkg-triplet: arm64-osx,
